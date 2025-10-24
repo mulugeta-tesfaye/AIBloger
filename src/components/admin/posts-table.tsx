@@ -14,16 +14,27 @@ import { Pencil, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { deletePost } from "@/lib/actions";
 import { useToast } from "@/hooks/use-toast";
+import Link from "next/link";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 export function PostsTable({ posts }: { posts: Post[] }) {
     const { toast } = useToast();
 
     const handleDelete = async (id: string) => {
-        // This is for demonstration. In a real app, you'd want a confirmation dialog.
         await deletePost(id);
         toast({
           title: "Post Deleted",
-          description: "The post has been deleted. (This is a demo and data is not persisted).",
+          description: "The post has been successfully deleted.",
         });
     };
   
@@ -47,16 +58,34 @@ export function PostsTable({ posts }: { posts: Post[] }) {
                 {format(new Date(post.createdAt), "MMMM d, yyyy")}
               </TableCell>
               <TableCell className="text-right space-x-2">
-                <Button variant="outline" size="icon" disabled>
-                  <Pencil className="h-4 w-4" />
-                   <span className="sr-only">Edit</span>
+                <Button variant="outline" size="icon" asChild>
+                  <Link href={`/admin0985/posts/${post.id}/edit`}>
+                    <Pencil className="h-4 w-4" />
+                    <span className="sr-only">Edit</span>
+                  </Link>
                 </Button>
-                <form action={() => handleDelete(post.id)} className="inline-block">
-                    <Button variant="destructive" size="icon" type="submit">
-                        <Trash2 className="h-4 w-4" />
-                        <span className="sr-only">Delete</span>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="destructive" size="icon">
+                      <Trash2 className="h-4 w-4" />
+                      <span className="sr-only">Delete</span>
                     </Button>
-                </form>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        This action cannot be undone. This will permanently delete this post.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Cancel</AlertDialogCancel>
+                      <AlertDialogAction onClick={() => handleDelete(post.id)}>
+                        Delete
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
               </TableCell>
             </TableRow>
           ))}

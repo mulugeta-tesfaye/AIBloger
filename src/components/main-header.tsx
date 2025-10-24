@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { Button } from "./ui/button";
-import { LogIn } from "lucide-react";
 
 export default function MainHeader() {
   return (
@@ -10,13 +8,6 @@ export default function MainHeader() {
           <Link href="/" className="text-2xl font-bold font-headline text-primary">
             AIBlogger
           </Link>
-        </div>
-        <div className="flex items-center">
-          <Button asChild>
-            <Link href="/admin0985/dashboard">
-              <LogIn className="mr-2 h-4 w-4" /> Admin Login
-            </Link>
-          </Button>
         </div>
       </nav>
     </header>
