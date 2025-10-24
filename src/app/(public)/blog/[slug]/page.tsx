@@ -4,6 +4,7 @@ import Image from "next/image";
 import { format } from "date-fns";
 import CommentsSection from "@/components/comments-section";
 import { Calendar, UserCircle } from "lucide-react";
+import Markdown from "markdown-to-jsx";
 
 export async function generateStaticParams() {
   return posts.map((post) => ({
@@ -50,8 +51,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
       </div>
       <div
         className="prose prose-lg dark:prose-invert max-w-none prose-headings:font-headline prose-a:text-primary hover:prose-a:text-primary/80 prose-strong:font-semibold"
-        dangerouslySetInnerHTML={{ __html: post.content }}
-      />
+      >
+        <Markdown>{post.content}</Markdown>
+      </div>
 
       <hr className="my-12" />
 
