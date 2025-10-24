@@ -1,5 +1,3 @@
-import { getSession } from "@/lib/auth";
-import { redirect } from "next/navigation";
 import {
   SidebarProvider,
   Sidebar,
@@ -9,29 +7,20 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarFooter,
 } from "@/components/ui/sidebar";
 import {
   LayoutDashboard,
   Newspaper,
   MessageSquare,
-  LogOut,
   Bot,
 } from "lucide-react";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { logout } from "@/lib/actions";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getSession();
-  if (!session) {
-    redirect("/login");
-  }
 
   return (
     <SidebarProvider>
@@ -70,23 +59,6 @@ export default async function AdminLayout({
             </SidebarMenuItem>
           </SidebarMenu>
         </SidebarContent>
-        <SidebarFooter className="p-4">
-          <div className="flex items-center gap-3">
-             <Avatar>
-                <AvatarFallback>{session.name.charAt(0)}</AvatarFallback>
-             </Avatar>
-             <div className="flex flex-col">
-                <span className="text-sm font-semibold text-sidebar-foreground">{session.name}</span>
-                <span className="text-xs text-muted-foreground">{session.email}</span>
-             </div>
-          </div>
-          <form action={logout}>
-            <Button variant="ghost" className="w-full justify-start mt-2">
-              <LogOut className="mr-2 h-4 w-4" />
-              Logout
-            </Button>
-          </form>
-        </SidebarFooter>
       </Sidebar>
       <SidebarInset>{children}</SidebarInset>
     </SidebarProvider>

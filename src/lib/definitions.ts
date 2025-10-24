@@ -18,9 +18,3 @@ export interface Comment {
   createdAt: string;
   isApproved: boolean;
 }
-
-export interface User {
-  id: string;
-  email: string;
-  name: string;
-}

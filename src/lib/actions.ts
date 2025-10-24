@@ -5,38 +5,11 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { generateBlogContent } from '@/ai/flows/generate-blog-content';
-import { login as loginUser, logout as logoutUser } from '@/lib/auth';
 import { posts } from './data';
 import { Post } from './definitions';
 import { summarizeBlogPost } from '@/ai/flows/summarize-blog-post';
 import { PlaceHolderImages } from './placeholder-images';
 
-const LoginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(6),
-});
-
-export async function authenticate(prevState: string | undefined, formData: FormData) {
-  try {
-    const parsedData = LoginSchema.parse(Object.fromEntries(formData.entries()));
-    const result = await loginUser(formData);
-
-    if (!result.success) {
-      return result.message;
-    }
-  } catch (error) {
-    if (error instanceof z.ZodError) {
-      return 'Invalid email or password format.';
-    }
-    return 'An unexpected error occurred.';
-  }
-  redirect('/admin0985/dashboard');
-}
-
-export async function logout() {
-  await logoutUser();
-  redirect('/login');
-}
 
 export async function handleGenerateContent(prompt: string) {
   if (!prompt) {
