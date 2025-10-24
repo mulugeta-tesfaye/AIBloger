@@ -26,7 +26,7 @@ export async function authenticate(prevState: string | undefined, formData: Form
     }
     return 'An unexpected error occurred.';
   }
-  redirect('/admin/dashboard');
+  redirect('/admin0985/dashboard');
 }
 
 export async function logout() {
@@ -68,23 +68,23 @@ export async function createPost(formData: FormData) {
     // In a real app, you would save this to a database.
     console.log('New Post Created:', validatedFields.data);
 
-    revalidatePath('/admin/posts');
-    redirect('/admin/posts');
+    revalidatePath('/admin0985/posts');
+    redirect('/admin0985/posts');
 }
 
 
 export async function deletePost(id: string) {
     // In a real app, you would delete this from a database.
     console.log(`Deleting post with id: ${id}`);
-    revalidatePath('/admin/posts');
+    revalidatePath('/admin0985/posts');
 }
 
 export async function approveComment(id: string) {
     console.log(`Approving comment with id: ${id}`);
-    revalidatePath('/admin/comments');
+    revalidatePath('/admin0985/comments');
 }
 
 export async function deleteComment(id: string) {
     console.log(`Deleting comment with id: ${id}`);
-    revalidatePath('/admin/comments');
+    revalidatePath('/admin0985/comments');
 }

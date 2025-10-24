@@ -13,7 +13,7 @@ export default function MainHeader() {
         </div>
         <div className="flex items-center">
           <Button asChild>
-            <Link href="/admin/dashboard">
+            <Link href="/admin0985/dashboard">
               <LogIn className="mr-2 h-4 w-4" /> Admin Login
             </Link>
           </Button>
